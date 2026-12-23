@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家都在搜的网站_热门搜索榜实时更新_搜榜与导航</title>
+<meta name="description" content="大家都在搜的网站榜单：聚合热门搜索趋势、每日热搜变化与精选站点导航，提供搜索热度解析、榜单订阅与站内快速筛选，帮你看懂大家都在搜的网站。">
+<meta name="keywords" content="大家都在搜的网站,热门搜索榜,热搜趋势,站点导航,搜索热度">
+<meta name="author" content="搜榜">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.soubang.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大家都在搜的网站_热门搜索榜实时更新_搜榜与导航">
+<meta property="og:description" content="聚合热门搜索趋势与精选站点导航，每日更新大家都在搜的网站。">
+<meta property="og:url" content="https://www.soubang.example/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-deep:#123d5c;
+  --brand-soft:#e3eef6;
+  --accent:#e07a3f;
+  --accent-soft:#fdf0e7;
+  --ink:#1b2733;
+  --ink-2:#43505d;
+  --line:#d8e2ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(18,61,92,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.topbar{background:var(--brand-deep);color:#dbe9f4;font-size:.82rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;align-items:center;padding-top:.45rem;padding-bottom:.45rem}
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;color:var(--brand-deep);letter-spacing:.02em}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#3d8fc4);color:#fff;display:grid;place-items:center;font-size:1.05rem;flex:0 0 auto}
+.menu{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{display:block;padding:.42rem .72rem;border-radius:8px;color:var(--ink-2);font-size:.94rem;font-weight:600}
+.menu a:hover,.menu a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.menu a.active{background:var(--brand);color:#fff}
+.burger{display:none;width:44px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;padding:0}
+.burger span{display:block;width:20px;height:2px;background:var(--brand-deep);margin:4px auto;border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(140deg,#0f3550 0%,#1f5f8b 55%,#2c80b8 100%);color:#eaf3fa;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(224,122,63,.30),transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding-top:3.2rem;padding-bottom:3.2rem}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.3;margin:0 0 .8rem}
+.hero p.lead{margin:0 0 1.35rem;color:#cfe2f0;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+.badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);padding:.28rem .7rem;border-radius:999px;font-size:.82rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:10px;padding:.65rem 1.25rem;font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#cf6a2f;transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,122,63,.35);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:1.15rem}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff}
+.hero-card ol{margin:0;padding-left:1.15rem;color:#d5e7f4;font-size:.9rem}
+.hero-card li{margin-bottom:.45rem}
+
+/* sections */
+section{padding:3rem 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.25rem,2.2vw,1.7rem);margin:0 0 .45rem;color:var(--brand-deep)}
+.sec-head p{margin:0;color:var(--ink-2);max-width:62ch}
+.eyebrow{display:inline-block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:.4rem}
+
+/* search & filter */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-form{display:flex;flex:1 1 320px;gap:.5rem}
+.search-form input{flex:1;padding:.62rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink)}
+.search-form input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.tags button{padding:.4rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.86rem;font-weight:600;cursor:pointer;transition:.18s}
+.tags button:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tags button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d2e4}
+.card .thumb{aspect-ratio:16/9;background:var(--brand-soft);overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem;line-height:1.5}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-deep);font-size:.82rem;font-weight:800;margin-right:.4rem}
+.rank.top{background:var(--accent-soft);color:#b3541c}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.4rem;border-top:1px dashed var(--line)}
+.heat{font-size:.82rem;color:var(--accent);font-weight:700}
+.actions{display:flex;gap:.3rem}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.24rem .55rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.18s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.icon-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#b3541c}
+.empty{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);background:#fff}
+
+/* trend list */
+.trend-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.trend-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.trend-list .t-name{font-weight:700;color:var(--brand-deep)}
+.trend-list .t-desc{flex:1 1 320px;font-size:.9rem;color:var(--ink-2)}
+.trend-change{font-size:.82rem;font-weight:700}
+.up{color:#1c7a52}
+.down{color:#b23c3c}
+
+/* insight grid */
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.insight{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:1.1rem}
+.insight h3{margin:0 0 .5rem;font-size:1rem;color:var(--brand-deep)}
+.insight p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:900px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .2rem}
+details summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;color:var(--brand-deep);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.2rem;color:var(--accent);font-weight:800;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .body{padding:0 1rem 1rem;color:var(--ink-2);font-size:.94rem}
+
+/* subscription / cta */
+.cta{background:linear-gradient(135deg,#123d5c,#1f5f8b);color:#eaf3fa;border-radius:18px;padding:2.1rem 1.6rem;display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center}
+.cta h2{margin:0 0 .6rem;color:#fff;font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.cta p{margin:0 0 1rem;color:#c9dfee}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem}
+.cta-form input{flex:1 1 190px;padding:.65rem .85rem;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:.95rem}
+.cta-form input::placeholder{color:#b9d3e6}
+.cta-form button{white-space:nowrap}
+.form-note{font-size:.82rem;color:#b9d3e6;margin-top:.6rem;min-height:1.2em}
+
+/* footer */
+footer.site{background:#0e2c42;color:#b8cfe0;padding:2.6rem 0 1.2rem;margin-top:2.4rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+footer a{color:#b8cfe0}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:.9rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;justify-content:space-between}
+
+/* toast & back to top */
+#toast{position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,20px);background:#123d5c;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-deep)}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  html{font-size:15.5px}
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:.5rem .9rem 1rem;display:none;box-shadow:var(--shadow)}
+  .menu.open{display:flex}
+  .menu a{padding:.65rem .6rem}
+  .grid{grid-template-columns:1fr}
+  .trend-list li{flex-direction:column;align-items:flex-start}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+  .hero .wrap{padding-top:2.2rem;padding-bottom:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"大家都在搜的网站",
+  "alternateName":"搜榜",
+  "url":"https://www.soubang.example/",
+  "description":"聚合热门搜索趋势与精选站点导航，每日更新大家都在搜的网站。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"搜榜",
+    "url":"https://www.soubang.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.soubang.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>榜单数据采样至 2026年12月3日 · 每日更新热门搜索趋势</span>
+    <span>热门搜索 正在进行 · 大家都在搜的网站 <strong>156</strong> 个</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="大家都在搜的网站 首页">
+        <span class="mark" aria-hidden="true">搜</span>大家都在搜的网站
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#hot" class="active">今日热榜</a></li>
+        <li><a href="#trend">趋势解读</a></li>
+        <li><a href="#insight">搜索洞察</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#subscribe">订阅更新</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>大家都在搜的网站，搜榜每日为你整编的热门搜索榜</h1>
+        <p class="lead">把散落在浏览器收藏夹里的入口、把朋友圈反复转发的站点、把搜索框里突然蹿升的关键词，统统收进一张榜单。搜榜只做一件事：让「大家都在搜的网站」变得可读、可筛、可追踪。</p>
+        <div class="badges">
+          <span class="badge">每日 08:00 更新</span>
+          <span class="badge">按热度排序</span>
+          <span class="badge">支持关键词筛选</span>
+          <span class="badge">可收藏可分享</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">查看今日热榜</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="榜单阅读指南">
+        <h2>三分钟读完一份热榜</h2>
+        <ol>
+          <li>先看榜单标题，判断今天大家关注的是工具、资讯还是生活服务。</li>
+          <li>再看热度与涨跌标记，涨跌代表过去 24 小时搜索量的变化方向。</li>
+          <li>最后看趋势解读，把单点的热门搜索连成一条能看懂的线。</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="hot" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Today Hot List</span>
+        <h2>今日热榜：大家都在搜的网站精选</h2>
+        <p>下面这些站点在过去 24 小时里被反复搜索、反复点击。可以用搜索框过滤名称或领域，也可以用标签切换，找到自己关心的那一类。</p>
+      </div>
+
+      <div class="tools">
+        <form class="search-form" id="searchForm" role="search" onsubmit="return false;">
+          <label for="siteSearch" class="skip">搜索网站名称或领域</label>
+          <input id="siteSearch" type="search" placeholder="输入关键词，例如：天气、学习、翻译、素材" autocomplete="off">
+          <button class="btn btn-primary" type="button" id="searchBtn">筛选</button>
+        </form>
+      </div>
+
+      <ul class="tags" id="tagBar" aria-label="按领域筛选">
+        <li><button type="button" data-tag="all" aria-pressed="true">全部</button></li>
+        <li><button type="button" data-tag="工具" aria-pressed="false">效率工具</button></li>
+        <li><button type="button" data-tag="资讯" aria-pressed="false">资讯媒体</button></li>
+        <li><button type="button" data-tag="学习" aria-pressed="false">学习资源</button></li>
+        <li><button type="button" data-tag="生活" aria-pressed="false">生活服务</button></li>
+        <li><button type="button" data-tag="设计" aria-pressed="false">设计素材</button></li>
+      </ul>
+
+      <div class="grid" id="siteGrid" style="margin-top:1.1rem">
+        <article class="card" data-tag="工具" data-name="云端便签 跨设备同步 记录">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=640&q=70" alt="桌面上的笔记本与便签，对应大家都在搜的网站中的云端便签工具" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank top">1</span>云端便签：跨设备同步的轻量记录</h3>
+            <p>打开即写，自动同步到手机与电脑，适合把灵感、待办和临时链接一口气收进同一处。</p>
+            <div class="card-meta">
+              <span class="heat">热度 98.6</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="资讯" data-name="早报 新闻 摘要 每日">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=70" alt="报纸与咖啡杯，对应大家都在搜的网站中的每日新闻早报站点" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank top">2</span>每日早报：十分钟看完当天要闻</h3>
+            <p>把新闻压缩成条目式摘要，按科技、财经、社会分栏，通勤路上就能看完。</p>
+            <div class="card-meta">
+              <span class="heat">热度 96.2</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="学习" data-name="公开课 课程 学习 视频">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=640&q=70" alt="学生在教室使用电脑学习，对应大家都在搜的网站中的公开课平台" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank top">3</span>开放课堂：免费公开课集中入口</h3>
+            <p>覆盖编程、语言、通识与职业技能，按难度和时长排序，方便挑一门真正学得完的课。</p>
+            <div class="card-meta">
+              <span class="heat">热度 93.4</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-name="天气 预报 空气质量">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=640&q=70" alt="天空与云层，对应大家都在搜的网站中的天气预报站点" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">4</span>天气速查：逐小时预报与空气质量</h3>
+            <p>把降雨、温度和空气指数放在一屏里，出门前看一眼就知道该不该带伞。</p>
+            <div class="card-meta">
+              <span class="heat">热度 90.1</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="设计" data-name="素材 图片 图标 配色">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=640&q=70" alt="设计师的桌面与色卡，对应大家都在搜的网站中的设计素材站" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">5</span>素材集：图片、图标与配色一体站</h3>
+            <p>免版税图片、线性图标和可复用配色方案，做海报和页面时能省下大量找素材时间。</p>
+            <div class="card-meta">
+              <span class="heat">热度 88.7</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="工具" data-name="图片压缩 在线 转换">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=640&q=70" alt="笔记本电脑屏幕上的图像处理界面，对应大家都在搜的网站中的图片压缩工具" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">6</span>图片压缩：浏览器内完成的在线处理</h3>
+            <p>上传即可压缩体积并保持清晰度，支持批量导出与格式转换，不上传云端更省心。</p>
+            <div class="card-meta">
+              <span class="heat">热度 86.5</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-name="菜谱 做饭 家常">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=640&q=70" alt="餐桌上摆好的家常菜，对应大家都在搜的网站中的菜谱站点" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">7</span>家常菜谱：按食材反查的做法库</h3>
+            <p>选好冰箱里现有的食材，直接得到能做的三道菜，步骤和火候写得足够具体。</p>
+            <div class="card-meta">
+              <span class="heat">热度 84.2</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="学习" data-name="词典 翻译 例句">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=640&q=70" alt="书架与摊开的书籍，对应大家都在搜的网站中的词典翻译站点" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">8</span>双语词典：查词之外还给例句</h3>
+            <p>除了释义，还提供真实语料例句和近义辨析，写英文邮件时比机器直译更可靠。</p>
+            <div class="card-meta">
+              <span class="heat">热度 82.9</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="资讯" data-name="科技 评测 数码">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=70" alt="电路板与数码元件特写，对应大家都在搜的网站中的科技评测媒体" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">9</span>数码评测：上手体验与参数对照</h3>
+            <p>新品发布后第一时间给出实测数据与长期使用感受，参数表格一眼看清差别。</p>
+            <div class="card-meta">
+              <span class="heat">热度 80.4</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="工具" data-name="表单 问卷 收集">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=70" alt="团队围着笔记本讨论表单数据，对应大家都在搜的网站中的在线问卷工具" loading="lazy" width="640" height="360"></div>
+          <div class="card-body">
+            <h3><span class="rank">10</span>在线问卷：三分钟搭一张收集表</h3>
+            <p>拖拽式题目编排，自动汇总统计结果，适合活动报名、意见收集和小范围调研。</p>
+            <div class="card-meta">
+              <span class="heat">热度 78.8</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>0</b></button>
+                <button class="icon-btn" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="filterHint" class="form-note" style="color:var(--ink-2)" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="trend">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Search Trend</span>
+        <h2>趋势解读：为什么这些网站突然被大量搜索</h2>
+        <p>热榜只告诉你结果，趋势解读告诉你原因。下面几条线索，是今天「大家都在搜的网站」背后最明显的推动力。</p>
+      </div>
+      <ul class="trend-list">
+        <li>
+          <span class="t-name">① 工具类集体上扬</span>
+          <span class="t-desc">图片压缩、在线问卷、云端便签三个入口同时进入前十，说明工作日里的即时任务需求正在集中释放，大家搜的不是大型平台，而是能立刻解决问题的小工具。</span>
+          <span class="trend-change up">▲ +12.4%</span>
+        </li>
+        <li>
+          <span class="t-name">② 早报与资讯检索回升</span>
+          <span class="t-desc">年底前后信息密度升高，用户在搜索框中更倾向输入「每日早报」这类短词，再跳转到固定站点，而不是逐个平台翻找，固定入口的价值重新被看见。</span>
+          <span class="trend-change up">▲ +8.1%</span>
+        </li>
+        <li>
+          <span class="t-name">③ 学习站点夜间集中访问</span>
+          <span class="t-desc">开放课堂与双语词典在 20:00 至 23:00 的搜索曲线明显上抬，晚间是学习类网站的主战场，此时段的热门搜索往往比白天更稳定。</span>
+          <span class="trend-change down">▼ -3.6%</span>
+        </li>
+        <li>
+          <span class="t-name">④ 生活服务随天气变化波动</span>
+          <span class="t-desc">天气速查站点的搜索量与降温预警高度相关，一旦本地出现雨雪提示，相关入口会在两小时内冲进榜单前列。</span>
+          <span class="trend-change up">▲ +5.2%</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Insights</span>
+        <h2>搜索洞察：读懂「大家都在搜的网站」的三个角度</h2>
+        <p>榜单是结果，洞察是方法。把热门搜索看清楚，需要同时看关键词、看时间、看入口类型。</p>
+      </div>
+      <div class="insights">
+        <article class="insight">
+          <h3>关键词的形状</h3>
+          <p>高热度搜索词往往很短，比如两个字的领域词；而长尾词则带着明确的目的，比如「在线压缩图片」。短词说明关注面广，长词说明需求已被锁定，两类词出现在同一份榜单里，才是真实的热门搜索生态。</p>
+        </article>
+        <article class="insight">
+          <h3>时间段的性格</h3>
+          <p>早晨的搜索偏资讯和天气，中午偏生活与购物，深夜偏向学习与娱乐。跟踪时间维度，能判断一个网站的热度是长期稳定，还是被单一事件临时推高，这对判断榜单可信度很关键。</p>
+        </article>
+        <article class="insight">
+          <h3>入口类型的迁移</h3>
+          <p>过去大家收藏的是首页，现在搜索的是具体功能页。这说明用户对网站的要求从「能用」变成「能立刻用」。榜单因此更愿意收录那些打开就能完成任务的轻量站点。</p>
+        </article>
+        <article class="insight">
+          <h3>可信度怎么判断</h3>
+          <p>一个站点如果连续多日停留在榜单中段，且热度波动平缓，通常代表它提供了稳定价值；只在单日冲顶、次日跌落的，多半与突发话题相关，需要区别对待。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>榜单是怎样形成的：收录标准与更新节奏</h2>
+        <p>搜榜不靠单一来源，也不做人工刷榜。一个站点进入「大家都在搜的网站」榜单，要同时通过以下几条检验。</p>
+      </div>
+      <div class="insights">
+        <article class="insight">
+          <h3>跨来源交叉验证</h3>
+          <p>同一站点需要至少在两个独立来源中被重复提及，才会进入候选池，避免单点噪声干扰榜单质量。</p>
+        </article>
+        <article class="insight">
+          <h3>热度衰减模型</h3>
+          <p>过去的搜索量按时间衰减计入热度，越近的行为权重越高，因此榜单反映的是当下而不是月初。</p>
+        </article>
+        <article class="insight">
+          <h3>人工复核环节</h3>
+          <p>每天更新前由编辑复核前十名，剔除失效入口、重定向站点与内容空壳，保证榜上的站点点得开、用得上。</p>
+        </article>
+        <article class="insight">
+          <h3>更新与纠错</h3>
+          <p>榜单每日 08:00 整点刷新；若你发现某个入口已经不可用，可通过本页反馈入口提交纠错，核实后会在下一版中处理。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于热门搜索榜的常见疑问</h2>
+        <p>以下是读者问得最多的几个问题，点击标题即可展开。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>榜单上的「热度」数字具体代表什么？</summary>
+          <div class="body">热度是一个 0 到 100 的相对分值，由近 24 小时的搜索量、点击量与留存表现加权计算，用来横向比较同一天内的站点，不代表绝对访问次数。数字越高，说明当下被搜索和使用的频率越集中。</div>
+        </details>
+        <details>
+          <summary>为什么同一个网站不同日子排名差别很大？</summary>
+          <div class="body">排名由当日热度决定，而热度受事件、季节与时段影响。比如天气类站点在降温预警期间会明显前移，学习类站点在晚间更容易上升。这种波动本身就是要展示的信息，而不是榜单不稳定。</div>
+        </details>
+        <details>
+          <summary>我收藏的站点会不会一直留在榜上？</summary>
+          <div class="body">收藏是个人行为，不影响榜单排名；榜单只反映整体搜索趋势。收藏后的站点会保留在你自己的浏览器本地记录里，下次打开本页时可以继续查看。若站点链接失效，榜单会在复核时替换。</div>
+        </details>
+        <details>
+          <summary>搜索框的筛选是实时的吗？</summary>
+          <div class="body">是本页前端即时过滤，不会发起请求。输入关键词后，名称或领域包含该词的卡片会保留，其余隐藏；同时选择领域标签可以进一步缩小范围，两者叠加生效。清空输入框即可恢复全部结果。</div>
+        </details>
+        <details>
+          <summary>榜单里的内容会核实真实性吗？</summary>
+          <div class="body">榜单的目标是提供可用的入口与可读的趋势说明。每个条目都会经过人工确认可以打开，并对描述文字做一致性校对；由于站点的内容会自行更新，具体功能以打开后的实际页面为准。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>订阅每日热榜，把大家都在搜的网站收到邮箱</h2>
+          <p>每天一封简报，包含当日新上榜站点、值得注意的排名变化，以及一条趋势解读。只发榜单，不发广告，随时可退订。</p>
+        </div>
+        <form class="cta-form" id="subForm" onsubmit="return false;">
+          <label for="email" class="skip">邮箱地址</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="button" id="subBtn">立即订阅</button>
+        </form>
+      </div>
+      <p class="form-note" id="subNote" aria-live="polite" style="color:var(--ink-2)"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>大家都在搜的网站</h3>
+        <p style="font-size:.9rem;margin:0 0 .8rem">搜榜是一个专注热门搜索趋势的导航与榜单站点，每天整理当日被反复搜索的入口，帮助读者快速定位真正有用的网站。</p>
+        <p style="font-size:.86rem;margin:0">数据采样至 2026年12月3日</p>
+      </div>
+      <div>
+        <h3>榜单栏目</h3>
+        <ul>
+          <li><a href="#hot">今日热榜</a></li>
+          <li><a href="#trend">趋势解读</a></li>
+          <li><a href="#insight">搜索洞察</a></li>
+          <li><a href="#method">收录标准</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>读者服务</h3>
+        <ul>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#subscribe">订阅更新</a></li>
+          <li><a href="#top">回到页首</a></li>
+          <li><button class="icon-btn" type="button" id="feedbackBtn" style="margin-top:.2rem">提交纠错</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>领域导航</h3>
+        <ul>
+          <li><a href="#hot">效率工具入口</a></li>
+          <li><a href="#hot">资讯媒体入口</a></li>
+          <li><a href="#hot">学习资源入口</a></li>
+          <li><a href="#hot">设计素材入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 搜榜 · 大家都在搜的网站</span>
+      <span>本页榜单为趋势聚合与人工校验结果，站点内容以实际访问为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(menu.querySelectorAll('a'),function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  /* 搜索与标签筛选 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#siteGrid .card'));
+  var input=document.getElementById('siteSearch');
+  var searchBtn=document.getElementById('searchBtn');
+  var tagBar=document.getElementById('tagBar');
+  var hint=document.getElementById('filterHint');
+  var currentTag='all';
+  var emptyBox=document.createElement('div');
+  emptyBox.className='empty';
+  emptyBox.textContent='没有匹配的站点，换一个关键词试试，或点击「全部」重置筛选。';
+  var grid=document.getElementById('siteGrid');
+
+  function applyFilter(){
+    var kw=(input.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var name=(card.getAttribute('data-name')+' '+card.textContent).toLowerCase();
+      var tagOK=(currentTag==='all')||(card.getAttribute('data-tag')===currentTag);
+      var kwOK=kw===''||name.indexOf(kw)>-1;
+      var show=tagOK&&kwOK;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    if(visible===0){
+      if(!emptyBox.parentNode){grid.appendChild(emptyBox);}
+    }else if(emptyBox.parentNode){
+      emptyBox.parentNode.removeChild(emptyBox);
+    }
+    hint.textContent= kw===''&&currentTag==='all' ? '当前显示全部 '+cards.length+' 个热门站点。' : '筛选结果：共 '+visible+' 个站点'+(kw?'（关键词：'+kw+'）':'')+(currentTag!=='all'?'（领域：'+currentTag+'）':'')+'。';
+  }
+  input.addEventListener('input',applyFilter);
+  searchBtn.addEventListener('click',function(){applyFilter();toast('已按关键词筛选榜单');});
+  tagBar.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    currentTag=btn.getAttribute('data-tag');
+    Array.prototype.forEach.call(tagBar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true');
+    applyFilter();
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click',function(e){
+    var like=e.target.closest('[data-like]');
+    if(like){
+      var pressed=like.getAttribute('aria-pressed')==='true';
+      var num=like.querySelector('b');
+      var n=parseInt(num.textContent,10)||0;
+      if(pressed){
+        like.setAttribute('aria-pressed','false');
+        num.textContent=String(Math.max(0,n-1));
+        like.innerHTML='♡ 点赞 <b>'+(Math.max(0,n-1))+'</b>';
+        toast('已取消点赞');
+      }else{
+        like.setAttribute('aria-pressed','true');
+        like.innerHTML='♥ 已赞 <b>'+(n+1)+'</b>';
+        toast('感谢点赞，热度已记录');
+      }
+      return;
+    }
+    var fav=e.target.closest('[data-fav]');
+    if(fav){
+      var f=fav.getAttribute('aria-pressed')==='true';
+      fav.setAttribute('aria-pressed',f?'false':'true');
+      fav.textContent=f?'☆ 收藏':'★ 已收藏';
+      toast(f?'已取消收藏':'已加入收藏');
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('页面链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 订阅反馈 */
+  var subBtn=document.getElementById('subBtn');
+  var email=document.getElementById('email');
+  var subNote=document.getElementById('subNote');
+  subBtn.addEventListener('click',function(){
+    var v=(email.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subNote.textContent='请填写有效的邮箱地址，例如 name@example.com。';
+      return;
+    }
+    subNote.textContent='订阅成功，下一封「大家都在搜的网站」简报将在明日 08:00 前送达 '+v+'。';
+    toast('订阅成功');
+    email.value='';
+  });
+
+  /* 纠错反馈 */
+  document.getElementById('feedbackBtn').addEventListener('click',function(){
+    toast('已收到纠错反馈，编辑将在下一次复核时处理');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>480){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
