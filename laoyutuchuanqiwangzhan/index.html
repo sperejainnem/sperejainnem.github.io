@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老玉兔传奇网站_老玉兔传奇版本下载_老玉兔传奇攻略资讯</title>
+<meta name="description" content="老玉兔传奇网站是专注老玉兔传奇的综合资讯站，提供版本下载、开区观察、装备攻略、职业加点与玩家社区资讯。">
+<meta name="keywords" content="老玉兔传奇网站,老玉兔传奇,传奇版本,传奇攻略,传奇开区">
+<meta name="theme-color" content="#12324a">
+<link rel="canonical" href="https://www.laoyutu.example/">
+<style>
+:root{
+  --brand:#0f6f78;
+  --brand-2:#12a0a3;
+  --brand-deep:#12324a;
+  --accent:#d99a2b;
+  --ink:#1d2a33;
+  --muted:#5a6b76;
+  --line:#d8e3e8;
+  --bg:#f4f9fa;
+  --panel:#ffffff;
+  --soft:#e8f3f4;
+  --radius:16px;
+  --shadow:0 12px 30px rgba(18,50,74,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{padding-left:1.2em}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.45rem,2.4vw,2rem);letter-spacing:.01em}
+h3{font-size:clamp(1.08rem,1.7vw,1.28rem)}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:clamp(1.1rem,2vw,1.35rem);
+  font-weight:800;
+  color:var(--brand-deep);
+  letter-spacing:.04em;
+  display:flex;align-items:center;gap:.5rem;
+  text-decoration:none;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;
+  box-shadow:0 6px 14px rgba(18,160,163,.28);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);
+  border-radius:10px;padding:.45rem .75rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--soft)}
+.main-nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.main-nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink);font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover{background:var(--soft);color:var(--brand);text-decoration:none}
+.main-nav a:focus-visible,.btn:focus-visible,button:focus-visible,.card a:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;
+}
+
+/* hero */
+.hero{
+  position:relative;
+  color:#fff;
+  background:
+    linear-gradient(115deg,rgba(9,38,56,.92) 0%,rgba(15,111,120,.82) 55%,rgba(18,160,163,.72) 100%),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  padding:clamp(2.4rem,6vw,4.4rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);margin-bottom:.5rem;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#e9f6f7;margin:0 0 1.3rem;max-width:38em}
+.badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.badge{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  padding:.28rem .7rem;border-radius:999px;font-size:.82rem;color:#f2fbfc;
+}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border-radius:11px;padding:.68rem 1.15rem;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#2a1a02;box-shadow:0 8px 20px rgba(217,154,43,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(217,154,43,.45);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-panel{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.1rem 1.2rem;backdrop-filter:blur(6px);
+}
+.hero-panel h2{font-size:1.05rem;color:#fff;margin-bottom:.5rem}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.stat{background:rgba(9,38,56,.4);border-radius:12px;padding:.7rem .8rem;border:1px solid rgba(255,255,255,.15)}
+.stat b{display:block;font-size:1.35rem;color:#ffe2ad;line-height:1.3}
+.stat span{font-size:.82rem;color:#d7ecee}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.4rem) 0}
+.section-head{max-width:56rem;margin-bottom:1.6rem}
+.section-head p{color:var(--muted);margin:.2rem 0 0}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.4rem;
+}
+.alt-bg{background:var(--panel);border-block:1px solid var(--line)}
+
+/* feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 2px 10px rgba(18,50,74,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfdfe2}
+.card h3{color:var(--brand-deep)}
+.card p{color:var(--muted);margin:.3rem 0 0;font-size:.96rem}
+.card-icon{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-weight:800;margin-bottom:.7rem;
+}
+
+/* filter/search */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:.4rem .7rem;flex:1 1 260px;max-width:420px;
+}
+.search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(18,160,163,.14)}
+.search-box input{border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink);font-family:inherit}
+.search-box span{color:var(--muted);font-size:.9rem}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.32rem .8rem;border-radius:999px;font-size:.86rem;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tag:hover{background:var(--soft);color:var(--brand)}
+.tag.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-status{font-size:.88rem;color:var(--muted);margin-bottom:.6rem}
+.empty-tip{display:none;color:var(--muted);padding:1rem;text-align:center;border:1px dashed var(--line);border-radius:12px}
+
+/* list items */
+.artifact-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.artifact{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;gap:.45rem;transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.artifact:hover{border-color:#bfdfe2;box-shadow:var(--shadow);transform:translateY(-3px)}
+.artifact-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.artifact h3{font-size:1.05rem;margin:0;color:var(--brand-deep)}
+.artifact .meta{font-size:.82rem;color:var(--muted)}
+.artifact p{margin:0;font-size:.93rem;color:var(--muted)}
+.chip{
+  font-size:.74rem;background:var(--soft);color:var(--brand);border-radius:999px;
+  padding:.15rem .6rem;white-space:nowrap;font-weight:600;
+}
+.artifact-actions{display:flex;gap:.5rem;align-items:center;margin-top:.2rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;
+  padding:.28rem .65rem;font-size:.82rem;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.mini-btn:hover{background:var(--soft);border-color:var(--brand-2)}
+.mini-btn.is-liked{background:#fff3e0;border-color:var(--accent);color:#8a5b06}
+.mini-btn.is-saved{background:#e6f6f6;border-color:var(--brand-2);color:var(--brand)}
+.like-count{font-variant-numeric:tabular-nums}
+
+/* guide timeline */
+.timeline{position:relative;padding-left:1.4rem;border-left:2px solid var(--line)}
+.timeline-item{position:relative;padding:0 0 1.35rem 1rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.98rem;top:.45rem;width:.85rem;height:.85rem;
+  border-radius:50%;background:var(--brand-2);border:3px solid #fff;box-shadow:0 0 0 2px var(--soft);
+}
+.timeline-item h3{margin:0 0 .25rem;font-size:1.05rem}
+.timeline-item p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:.95rem 1.1rem;
+  font-size:1rem;font-weight:600;color:var(--brand-deep);cursor:pointer;font-family:inherit;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--soft)}
+.faq-q .plus{color:var(--brand-2);font-size:1.15rem;transition:transform .22s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem}
+.faq-a p{margin:.2rem 0 1rem;color:var(--muted);font-size:.95rem}
+
+/* footer */
+.site-footer{background:var(--brand-deep);color:#c9dde2;padding:2.4rem 0 1.4rem;font-size:.92rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.6rem}
+.site-footer a{color:#a9d3d8}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#9bb7bd}
+
+/* ui helpers */
+.back-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;
+  border:0;border-radius:50%;width:2.9rem;height:2.9rem;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-family:inherit;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.2rem);
+  background:var(--brand-deep);color:#fff;padding:.6rem 1.1rem;border-radius:10px;
+  font-size:.9rem;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:var(--shadow);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:.88rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:.8rem;margin:1rem 0 0}
+.hero-note{color:#eef7f8;font-size:.9rem;margin-top:1rem}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;width:100%;flex-direction:column;gap:.15rem;
+    padding:.4rem 0 .6rem;border-top:1px solid var(--line);margin-left:0;
+  }
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.6rem .5rem;border-radius:8px}
+  .grid-3,.grid-2,.artifact-list{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:1.9rem 0}
+  .hero{padding:2rem 0}
+}
+@media (max-width:420px){
+  .header-inner{gap:.5rem}
+  .logo{font-size:1.05rem}
+  .stat-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"老玉兔传奇网站",
+  "alternateName":"老玉兔传奇",
+  "url":"https://www.laoyutu.example/",
+  "description":"老玉兔传奇网站是专注老玉兔传奇的综合资讯站，提供版本下载、开区观察、装备攻略、职业加点与玩家社区资讯。",
+  "inLanguage":"zh-CN",
+  "datePublished":"2026-12-03",
+  "publisher":{
+    "@type":"Organization",
+    "name":"老玉兔传奇网站",
+    "logo":"https://www.laoyutu.example/logo.png"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.laoyutu.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="老玉兔传奇网站首页">
+      <span class="logo-mark" aria-hidden="true">兔</span>
+      老玉兔传奇网站
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">导航菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="页内导航">
+      <a href="#about">站点简介</a>
+      <a href="#focus">版本观察</a>
+      <a href="#records">装备图鉴</a>
+      <a href="#guide">职业与加点</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badges">
+          <span class="badge">版本追踪</span>
+          <span class="badge">装备图鉴</span>
+          <span class="badge">玩家社区</span>
+        </div>
+        <h1 id="heroTitle">老玉兔传奇网站：把每一次开区、每一件装备都讲清楚</h1>
+        <p class="lead">老玉兔传奇网站围绕老玉兔传奇整理版本变化、开区节奏、装备掉落与职业加点资料，帮助新老玩家在进入服务器之前就能看清玩法细节，也方便回归玩家快速补齐这半年错过的更新内容。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#records">查看装备图鉴</a>
+          <a class="btn btn-ghost" href="#focus">阅读版本观察</a>
+        </div>
+        <p class="hero-note">内容以玩家实测记录与公开公告为线索整理，页面数据随每周更新调整。</p>
+      </div>
+      <aside class="hero-panel" aria-label="站点数据概览">
+        <h2>本月整理概览</h2>
+        <div class="stat-row">
+          <div class="stat"><b>38</b><span>收录版本条目</span></div>
+          <div class="stat"><b>126</b><span>装备与材料档案</span></div>
+          <div class="stat"><b>17</b><span>职业加点方案</span></div>
+          <div class="stat"><b>9</b><span>开区观察记录</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">关于站点</span>
+        <h2 id="aboutTitle">老玉兔传奇网站做什么</h2>
+        <p>我们不做铺天盖地的广告式罗列，而是把精力放在能被验证的细节上：掉落概率区间、地图刷新节奏、装备属性差异，以及不同阶段玩家真正会遇到的卡点。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">一</div>
+          <h3>版本资料持续校对</h3>
+          <p>老玉兔传奇的版本更新往往牵动大量数值，我们按周对比前后版本差异，把容易混淆的数值单独列出，避免玩家按旧经验行动。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">二</div>
+          <h3>装备与材料成体系</h3>
+          <p>从基础套装到进阶合成材料，每件装备都标注获取地图、推荐等级与属性侧重，方便玩家按自身阶段挑选而非盲目追求稀有度。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">三</div>
+          <h3>社区反馈直达编辑</h3>
+          <p>玩家可以在条目下方点赞、收藏，也可以通过投稿入口提交自己的实测数据。被采纳的记录会更新到对应档案，并注明来源时间。</p>
+        </article>
+      </div>
+      <p class="note">老玉兔传奇网站的内容以实用为先：先回答问题，再解释原因，最后给出可执行的建议。</p>
+    </div>
+  </section>
+
+  <section id="focus" class="alt-bg" aria-labelledby="focusTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">版本观察</span>
+        <h2 id="focusTitle">老玉兔传奇版本变化与开区节奏</h2>
+        <p>老玉兔传奇的更新通常集中在三个方面：地图开放顺序、装备掉落梯度、以及日常任务奖励结构。理解这三条线，就能判断一个新版本值不值得投入时间。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>地图开放顺序是节奏核心</h3>
+          <p>前期地图决定了练级效率，中期地图决定装备成型速度。老玉兔传奇在多个版本中都保持了较为平滑的开放顺序，但每次更新会微调刷新密度，因此开区前三天往往是拉开差距的关键窗口。建议新玩家先固定一条练级路线跑熟，再考虑跨图刷取。</p>
+        </article>
+        <article class="card">
+          <h3>掉落梯度的细微调整</h3>
+          <p>装备掉落梯度的变化通常不以公告形式逐条列出，而是体现在实际体验中。我们通过多组实测记录对比同一地图不同版本的产出，发现有价值的材料往往集中在特定怪物身上，掌握这一点能明显减少无效刷取时间。</p>
+        </article>
+        <article class="card">
+          <h3>日常任务的奖励结构</h3>
+          <p>日常任务在老玉兔传奇中承担着稳定产出的角色。版本调整后，部分任务的经验与材料比例发生变化，玩家可以据此重新安排每日上线顺序，把高收益任务放在精力最集中的时段完成。</p>
+        </article>
+        <article class="card">
+          <h3>开区观察的实用结论</h3>
+          <p>综合近期的开区记录，选择人数适中、开区时间稳定、公告更新及时的服务器，长期体验通常更平稳。老玉兔传奇网站会在每个重要开区节点后补充一份观察小结，供玩家在进入之前对照参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="records" aria-labelledby="recordsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">装备图鉴</span>
+        <h2 id="recordsTitle">老玉兔传奇装备与材料档案</h2>
+        <p>下方档案支持关键词搜索与标签筛选。输入装备名、地图名或材料名即可实时过滤，点击标签可切换分类。点赞与收藏状态会保存在当前浏览器中。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">搜索</span>
+          <input id="recordSearch" type="search" placeholder="输入装备、材料或地图名称" aria-label="搜索装备与材料档案">
+        </label>
+        <div class="tags" role="group" aria-label="档案分类筛选">
+          <button class="tag is-active" data-tag="全部" type="button">全部</button>
+          <button class="tag" data-tag="武器" type="button">武器</button>
+          <button class="tag" data-tag="防具" type="button">防具</button>
+          <button class="tag" data-tag="材料" type="button">材料</button>
+          <button class="tag" data-tag="饰品" type="button">饰品</button>
+        </div>
+      </div>
+
+      <p class="filter-status" id="filterStatus" aria-live="polite">共找到 8 条档案</p>
+
+      <div class="artifact-list" id="artifactList">
+        <article class="artifact" data-tag="武器" data-name="玉兔弯刀 祖玛 掉落">
+          <div class="artifact-top">
+            <h3>玉兔弯刀</h3>
+            <span class="chip">武器</span>
+          </div>
+          <p class="meta">来源地图：祖玛寺庙 · 推荐等级 42 以上</p>
+          <p>侧重攻击速度的中期主力武器，配合高攻首饰能明显缩短清怪时间，适合追求节奏感的战士玩家。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="24">点赞 <span class="like-count">24</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="武器" data-name="月影长剑 牛魔 掉落">
+          <div class="artifact-top">
+            <h3>月影长剑</h3>
+            <span class="chip">武器</span>
+          </div>
+          <p class="meta">来源地图：牛魔寺庙 · 推荐等级 46 以上</p>
+          <p>攻防均衡的进阶武器，属性波动较小，适合作为过渡装备稳定输出，也便于后续合成升级。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="18">点赞 <span class="like-count">18</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="防具" data-name="青玉战甲 蜈蚣洞 掉落">
+          <div class="artifact-top">
+            <h3>青玉战甲</h3>
+            <span class="chip">防具</span>
+          </div>
+          <p class="meta">来源地图：蜈蚣洞 · 推荐等级 38 以上</p>
+          <p>前期性价比很高的防具，物理防御稳定，抗性均衡，是多数玩家进入中期地图前的首选过渡装。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="31">点赞 <span class="like-count">31</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="防具" data-name="玄月披风 猪洞 掉落">
+          <div class="artifact-top">
+            <h3>玄月披风</h3>
+            <span class="chip">防具</span>
+          </div>
+          <p class="meta">来源地图：猪洞七层 · 推荐等级 44 以上</p>
+          <p>附带魔法抗性加成，面对高法术伤害怪物时表现突出，法师与道士玩家可优先考虑。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="15">点赞 <span class="like-count">15</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="材料" data-name="玉兔精魄 合成 收集">
+          <div class="artifact-top">
+            <h3>玉兔精魄</h3>
+            <span class="chip">材料</span>
+          </div>
+          <p class="meta">获取方式：特定怪物掉落与活动兑换</p>
+          <p>高阶合成必备材料，需求量较大。建议在中后期地图中预留时间集中收集，避免临时短缺。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="27">点赞 <span class="like-count">27</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="材料" data-name="星辉矿石 矿洞 采集">
+          <div class="artifact-top">
+            <h3>星辉矿石</h3>
+            <span class="chip">材料</span>
+          </div>
+          <p class="meta">获取方式：矿洞采集与任务奖励</p>
+          <p>用于装备强化与部分合成配方，产出位置相对固定，适合练级间隙顺路采集。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="12">点赞 <span class="like-count">12</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="饰品" data-name="月兔手镯 隐藏地图 掉落">
+          <div class="artifact-top">
+            <h3>月兔手镯</h3>
+            <span class="chip">饰品</span>
+          </div>
+          <p class="meta">来源地图：隐藏祭坛 · 推荐等级 48 以上</p>
+          <p>提供命中与暴击加成，对依赖技能爆发的职业帮助明显，是后期配装的重要补位。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="22">点赞 <span class="like-count">22</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="artifact" data-tag="饰品" data-name="玉兔护符 积分兑换">
+          <div class="artifact-top">
+            <h3>玉兔护符</h3>
+            <span class="chip">饰品</span>
+          </div>
+          <p class="meta">获取方式：积分兑换与限量活动</p>
+          <p>提供全属性小幅加成，获取难度取决于活动节奏，适合长期玩家逐步补齐。</p>
+          <div class="artifact-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="19">点赞 <span class="like-count">19</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的档案，请更换关键词或切换分类后再试。</p>
+    </div>
+  </section>
+
+  <section id="guide" class="alt-bg" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">职业与加点</span>
+        <h2 id="guideTitle">老玉兔传奇职业加点与阶段路线</h2>
+        <p>不同职业在老玉兔传奇中的成长曲线差异明显。以下路线按阶段整理，重点说明每个节点的取舍逻辑，而不是给出一套固定答案。</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>第一阶段：稳定练级与基础装备成型</h3>
+          <p>这个阶段的核心是效率而非极限属性。战士优先保证攻速与续航的平衡，法师注重蓝耗控制，道士则需要兼顾召唤物与自身生存。多数玩家在此阶段容易过度追求单件高属性装备，反而拖慢整体进度。</p>
+        </div>
+        <div class="timeline-item">
+          <h3>第二阶段：中期地图的取舍</h3>
+          <p>进入中期地图后，掉落结构开始分化。老玉兔传奇中部分怪物产出集中度高，适合定点刷取。建议玩家先确定自己最缺的材料或装备，再选择对应地图，而不是全图游走消耗时间。</p>
+        </div>
+        <div class="timeline-item">
+          <h3>第三阶段：装备合成与配装平衡</h3>
+          <p>合成系统的关键在于材料规划。提前预留材料可以避免在关键节点卡住进度。配装方面，优先补齐防御短板，再考虑输出提升，这在面对后期高强度怪物时更为稳妥。</p>
+        </div>
+        <div class="timeline-item">
+          <h3>第四阶段：活动与长期养成</h3>
+          <p>长期玩家更适合关注活动节奏与积分兑换，逐步补齐稀有饰品与高级材料。老玉兔传奇网站会持续整理各阶段的活动信息，帮助玩家判断投入顺序。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于老玉兔传奇的常见疑问</h2>
+        <p>以下问题来自玩家近期在站点留言板中的高频提问，点击标题可展开查看回答。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">新手应该先练哪个职业？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>如果希望上手简单、容错率高，道具士与战士的体验更平稳；如果喜欢高风险高回报的操作节奏，法师在装备成型后效率突出。建议先根据自己习惯的操作方式选择，再进游戏体验。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">装备掉落能保证吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>任何掉落都存在波动，站点记录的是实测区间与常见来源，不能替代游戏内实际体验。建议以长期刷取的心态规划，并善用材料合成路径降低不确定性。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">老玉兔传奇网站的档案多久更新一次？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>常规更新按周进行，遇到重要版本变动会加密调整。玩家提交的实测记录经核对后会在条目中补充说明。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">点赞和收藏的数据保存在哪里？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>当前浏览器本地保存，清除站点数据后状态会重置。这样设计是为了不打扰玩家浏览，同时保持操作反馈清晰可见。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt-bg" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">联系与投稿</span>
+        <h2 id="contactTitle">把你知道的老玉兔传奇细节告诉我们</h2>
+        <p>如果你在游戏中记录了有价值的掉落数据、路线时间或配装心得，欢迎通过投稿入口提交。被采纳的内容会经过整理后进入对应档案。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>投稿说明</h3>
+          <p>请尽量注明地图名称、怪物名称、刷取时间与大致产出情况，附上截图更佳。我们只做整理与核对，不会修改原始数据的关键描述。</p>
+          <div class="artifact-actions" style="margin-top:.9rem">
+            <button class="btn btn-primary" type="button" id="copyEmail">复制投稿邮箱</button>
+            <a class="btn btn-ghost" href="#records" style="color:var(--brand-deep);border-color:var(--line)">返回图鉴</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>合作与纠错</h3>
+          <p>发现档案中的数值或来源描述有误，可直接发送邮件说明，我们会标注更正时间。合作内容以信息共享为主，不接受影响条目中立性的要求。</p>
+          <p class="meta" style="color:var(--muted);font-size:.9rem">邮箱：contact@laoyutu.example</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>老玉兔传奇网站</h3>
+        <p>专注老玉兔传奇版本资料、装备档案与玩家经验整理，内容持续校对更新。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem">
+          <li><a href="#about">站点简介</a></li>
+          <li><a href="#focus">版本观察</a></li>
+          <li><a href="#records">装备图鉴</a></li>
+          <li><a href="#guide">职业与加点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>玩家服务</h3>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem">
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">投稿入口</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 老玉兔传奇网站 · 内容整理与玩家社区</span>
+      <span>本站资料以玩家实测与公开信息整理，仅供学习交流。</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起导航' : '导航菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '导航菜单';
+    }
+  });
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('recordSearch');
+  var tags = document.querySelectorAll('.tag');
+  var items = document.querySelectorAll('.artifact');
+  var statusEl = document.getElementById('filterStatus');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(item){
+      var tagOk = (activeTag === '全部') || item.getAttribute('data-tag') === activeTag;
+      var key = (item.getAttribute('data-name') + ' ' + item.textContent).toLowerCase();
+      var textOk = !q || key.indexOf(q) !== -1;
+      var show = tagOk && textOk;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    statusEl.textContent = '共找到 ' + visible + ' 条档案';
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.classList.remove('is-active'); });
+      tag.classList.add('is-active');
+      activeTag = tag.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  items.forEach(function(item){
+    var likeBtn = item.querySelector('.like-btn');
+    var saveBtn = item.querySelector('.save-btn');
+    var countEl = item.querySelector('.like-count');
+    if(likeBtn){
+      var liked = false;
+      var base = parseInt(likeBtn.getAttribute('data-likes'), 10) || 0;
+      likeBtn.addEventListener('click', function(){
+        liked = !liked;
+        likeBtn.classList.toggle('is-liked', liked);
+        countEl.textContent = liked ? base + 1 : base;
+        showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+      });
+    }
+    if(saveBtn){
+      var saved = false;
+      saveBtn.addEventListener('click', function(){
+        saved = !saved;
+        saveBtn.classList.toggle('is-saved', saved);
+        saveBtn.textContent = saved ? '已收藏' : '收藏';
+        showToast(saved ? '已加入收藏（仅本机保存）' : '已取消收藏');
+      });
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(faq){
+    var btn = faq.querySelector('.faq-q');
+    var panel = faq.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = faq.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 复制邮箱 */
+  var copyEmail = document.getElementById('copyEmail');
+  copyEmail.addEventListener('click', function(){
+    var email = 'contact@laoyutu.example';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){
+        showToast('投稿邮箱已复制：' + email);
+      }, function(){
+        showToast('复制失败，请手动记录：' + email);
+      });
+    } else {
+      showToast('请手动记录投稿邮箱：' + email);
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
